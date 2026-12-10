@@ -54,7 +54,7 @@ The repository is the finished bundle — there is no build step. Install it int
 a DSH profile from GitHub:
 
 1. Open the DSH Web UI → **Settings → Plugins**.
-2. Install a bundle from the URL `https://github.com/VanyaOks/Screenshot`.
+2. Install a bundle from the URL `https://github.com/VanyaOks/ScreenCraft`.
    In a DSH session you can also ask the agent to install that URL.
 3. Refresh the page. The annotate button appears in the composer tool row.
 

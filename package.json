@@ -6,9 +6,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/VanyaOks/Screenshot.git"
+    "url": "git+https://github.com/VanyaOks/ScreenCraft.git"
   },
-  "homepage": "https://github.com/VanyaOks/Screenshot#readme",
+  "homepage": "https://github.com/VanyaOks/ScreenCraft#readme",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
