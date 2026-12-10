@@ -23,7 +23,7 @@ window.__ModuleLoader__.load({
     const SAVE_ROUTE = '/screenshot-annotator/save';
     const TOKEN_DIVISOR = 750;
     const MAX_COMMENT = 400;
-    const EDITOR_VERSION = '0.6.2';
+    const EDITOR_VERSION = '0.6.3';
 
     /* ------------------------------------------------------------------ */
     /* Shared state                                                        */
@@ -2193,7 +2193,6 @@ window.__ModuleLoader__.load({
       /** Apply a line style to the chosen marker(s), or make it the default for the next one. */
       const applyMarkerStyle = (patch) => {
         const menu = contextMenu;
-        setContextMenu(null);
         if (menu === null) return;
         if (menu.markerId === undefined) {
           setStyleDefaults((previous) => ({ ...previous, ...patch }));
