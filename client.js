@@ -23,7 +23,7 @@ window.__ModuleLoader__.load({
     const SAVE_ROUTE = '/screenshot-annotator/save';
     const TOKEN_DIVISOR = 750;
     const MAX_COMMENT = 400;
-    const EDITOR_VERSION = '0.6.1';
+    const EDITOR_VERSION = '0.6.2';
 
     /* ------------------------------------------------------------------ */
     /* Shared state                                                        */
@@ -1494,8 +1494,6 @@ window.__ModuleLoader__.load({
         const id = nextNumberRef.current;
         nextNumberRef.current += 1;
         const color = MARKER_COLORS[colorCursorRef.current % MARKER_COLORS.length];
-        colorCursorRef.current += 1;
-        setColorIndex(colorCursorRef.current % MARKER_COLORS.length);
         const marker = {
           id,
           no: 0,
@@ -2160,7 +2158,6 @@ window.__ModuleLoader__.load({
 
       const applyContextKind = (kind) => {
         const menu = contextMenu;
-        setContextMenu(null);
         if (image === null || menu === null) return;
         if (menu.markerId === undefined) {
           setTool(kind);
@@ -2175,7 +2172,6 @@ window.__ModuleLoader__.load({
 
       const applyContextColor = (color) => {
         const menu = contextMenu;
-        setContextMenu(null);
         if (menu === null) return;
         if (menu.markerId === undefined) {
           const index = MARKER_COLORS.indexOf(color);
@@ -2257,6 +2253,7 @@ window.__ModuleLoader__.load({
           className: 'sa-ctx',
           style: { left: `${contextMenu.x}px`, top: `${contextMenu.y}px` },
           onPointerDown: (event) => event.stopPropagation(),
+          onPointerLeave: () => setContextMenu(null),
           onContextMenu: (event) => event.preventDefault(),
         },
         h('div', { className: 'sa-ctx-title' },
